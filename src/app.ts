@@ -6,6 +6,7 @@ import express, {
     type Response,
     type Express,
 } from 'express';
+import {userRouter} from './modules/user/user.routes';
 
 const app: Express = express();
 
@@ -20,6 +21,8 @@ app.use(
         credentials: true,
     }),
 );
+
+app.use('/api/v1/user', userRouter);
 
 // Default route for testing
 app.get('/', (_req: Request, res: Response) => {
