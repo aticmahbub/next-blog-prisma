@@ -19,4 +19,14 @@ const getUsers = async (req: Request, res: Response) => {
     }
 };
 
-export const UserController = {createUser, getUsers};
+const getUserById = async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+    try {
+        const result = await UserService.getUserById(id);
+        res.json(result);
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+export const UserController = {createUser, getUsers, getUserById};

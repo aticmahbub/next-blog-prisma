@@ -12,6 +12,7 @@ const createUser = async (payload: Prisma.UserCreateInput): Promise<User> => {
 const getUsers = async () => {
     const users = await prisma.user.findMany({
         select: {
+            id: true,
             name: true,
             email: true,
             phone: true,
@@ -23,4 +24,9 @@ const getUsers = async () => {
     return users;
 };
 
-export const UserService = {createUser, getUsers};
+const getUserById = async (id: number) => {
+    const user = await prisma.user.findUnique({where: {id}});
+    return user;
+};
+
+export const UserService = {createUser, getUsers, getUserById};
